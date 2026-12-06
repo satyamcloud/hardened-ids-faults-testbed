@@ -1,0 +1,50 @@
+{
+ "model": "M2",
+ "arch": "dnn",
+ "pgd_at": true,
+ "eps_train": 0.1,
+ "params": 62725,
+ "train_seconds": 80.8,
+ "seed": 0,
+ "eval_rows": 50000,
+ "clean": {
+  "acc": 0.9452,
+  "macro_f1": 0.7594289366525603,
+  "weighted_f1": 0.9626191078200577,
+  "per_class_f1": {
+   "BENIGN": 0.9660558204211362,
+   "Brute Force": 0.8680351906158358,
+   "DoS/DDoS": 0.9699340389630311,
+   "PortScan": 0.9095515581454269,
+   "Other": 0.0835680751173709
+  }
+ },
+ "robust": {
+  "0.05": {
+   "fgsm": 0.86004,
+   "pgd_ce": 0.84496,
+   "pgd_margin": 0.8496,
+   "worst": 0.84286,
+   "worst_recall": {
+    "BENIGN": 0.8138975715316181,
+    "Brute Force": 0.96,
+    "DoS/DDoS": 0.9846202134337727,
+    "PortScan": 0.998330550918197,
+    "Other": 0.8901098901098901
+   }
+  },
+  "0.1": {
+   "fgsm": 0.8336,
+   "pgd_ce": 0.80252,
+   "pgd_margin": 0.80044,
+   "worst": 0.79798,
+   "worst_recall": {
+    "BENIGN": 0.7723010339023804,
+    "Brute Force": 0.6733333333333333,
+    "DoS/DDoS": 0.9116446955430006,
+    "PortScan": 0.998330550918197,
+    "Other": 0.8241758241758241
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+# SUPPLEMENTARY fault type — kills BOTH ids-service replicas simultaneously
+# (mode: all, vs. the core grid's mode: one). Added specifically because the
+# core grid's single-replica pod-kill showed near-zero availability impact —
+# Kubernetes routed traffic around the one killed pod via the Service, so
+# RQ1 had almost no fault-driven degradation signal to work with. This
+# variant removes that redundancy cushion to get real availability data.
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: fault-podkill-all
+  namespace: default
+spec:
+  action: pod-kill
+  mode: all
+  selector:
+    labelSelectors:
+      app: ids-service

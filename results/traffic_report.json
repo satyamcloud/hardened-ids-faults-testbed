@@ -1,0 +1,203 @@
+{
+ "sample_class_counts": [
+  200,
+  200,
+  200,
+  200,
+  200
+ ],
+ "files": {
+  "adv_fgsm_eps0.05_M1.jsonl": {
+   "model": "M1",
+   "attack": "fgsm",
+   "acc_on_file": 0.183,
+   "clean_acc_on_sample": 0.991,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.3786531984806061,
+   "per_class_acc": {
+    "BENIGN": 0.34,
+    "Brute Force": 0.2,
+    "DoS/DDoS": 0.375,
+    "PortScan": 0.0,
+    "Other": 0.0
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_pgd_eps0.05_M1.jsonl": {
+   "model": "M1",
+   "attack": "pgd",
+   "acc_on_file": 0.028,
+   "clean_acc_on_sample": 0.991,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.3728746771812439,
+   "per_class_acc": {
+    "BENIGN": 0.115,
+    "Brute Force": 0.0,
+    "DoS/DDoS": 0.025,
+    "PortScan": 0.0,
+    "Other": 0.0
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_cw_M1.jsonl": {
+   "model": "M1",
+   "attack": "cw",
+   "acc_on_file": 0.039,
+   "clean_acc_on_sample": 0.991,
+   "linf_max": 0.4540975093841553,
+   "l2_mean": 0.18352578580379486,
+   "per_class_acc": {
+    "BENIGN": 0.025,
+    "Brute Force": 0.015,
+    "DoS/DDoS": 0.04,
+    "PortScan": 0.08,
+    "Other": 0.035
+   },
+   "onnx_torch_agreement": 0.99
+  },
+  "adv_fgsm_eps0.05_M2.jsonl": {
+   "model": "M2",
+   "attack": "fgsm",
+   "acc_on_file": 0.954,
+   "clean_acc_on_sample": 0.978,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.3983444273471832,
+   "per_class_acc": {
+    "BENIGN": 0.865,
+    "Brute Force": 0.995,
+    "DoS/DDoS": 0.975,
+    "PortScan": 0.995,
+    "Other": 0.94
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_pgd_eps0.05_M2.jsonl": {
+   "model": "M2",
+   "attack": "pgd",
+   "acc_on_file": 0.94,
+   "clean_acc_on_sample": 0.978,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.3799538016319275,
+   "per_class_acc": {
+    "BENIGN": 0.85,
+    "Brute Force": 0.96,
+    "DoS/DDoS": 0.975,
+    "PortScan": 0.995,
+    "Other": 0.92
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_cw_M2.jsonl": {
+   "model": "M2",
+   "attack": "cw",
+   "acc_on_file": 0.183,
+   "clean_acc_on_sample": 0.978,
+   "linf_max": 0.9951513409614563,
+   "l2_mean": 0.5489161610603333,
+   "per_class_acc": {
+    "BENIGN": 0.38,
+    "Brute Force": 0.0,
+    "DoS/DDoS": 0.025,
+    "PortScan": 0.465,
+    "Other": 0.045
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_fgsm_eps0.05_M3.jsonl": {
+   "model": "M3",
+   "attack": "fgsm",
+   "acc_on_file": 0.431,
+   "clean_acc_on_sample": 0.996,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.374380499124527,
+   "per_class_acc": {
+    "BENIGN": 0.75,
+    "Brute Force": 0.675,
+    "DoS/DDoS": 0.53,
+    "PortScan": 0.0,
+    "Other": 0.2
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_pgd_eps0.05_M3.jsonl": {
+   "model": "M3",
+   "attack": "pgd",
+   "acc_on_file": 0.058,
+   "clean_acc_on_sample": 0.996,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.3637721538543701,
+   "per_class_acc": {
+    "BENIGN": 0.205,
+    "Brute Force": 0.0,
+    "DoS/DDoS": 0.085,
+    "PortScan": 0.0,
+    "Other": 0.0
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_cw_M3.jsonl": {
+   "model": "M3",
+   "attack": "cw",
+   "acc_on_file": 0.024,
+   "clean_acc_on_sample": 0.996,
+   "linf_max": 0.984211266040802,
+   "l2_mean": 0.24457286298274994,
+   "per_class_acc": {
+    "BENIGN": 0.06,
+    "Brute Force": 0.0,
+    "DoS/DDoS": 0.0,
+    "PortScan": 0.045,
+    "Other": 0.015
+   },
+   "onnx_torch_agreement": 0.992
+  },
+  "adv_fgsm_eps0.05_M4.jsonl": {
+   "model": "M4",
+   "attack": "fgsm",
+   "acc_on_file": 0.97,
+   "clean_acc_on_sample": 0.987,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.3865809738636017,
+   "per_class_acc": {
+    "BENIGN": 0.89,
+    "Brute Force": 0.995,
+    "DoS/DDoS": 0.975,
+    "PortScan": 0.995,
+    "Other": 0.995
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_pgd_eps0.05_M4.jsonl": {
+   "model": "M4",
+   "attack": "pgd",
+   "acc_on_file": 0.955,
+   "clean_acc_on_sample": 0.987,
+   "linf_max": 0.05000007152557373,
+   "l2_mean": 0.36473771929740906,
+   "per_class_acc": {
+    "BENIGN": 0.865,
+    "Brute Force": 0.995,
+    "DoS/DDoS": 0.975,
+    "PortScan": 0.995,
+    "Other": 0.945
+   },
+   "onnx_torch_agreement": 1.0
+  },
+  "adv_cw_M4.jsonl": {
+   "model": "M4",
+   "attack": "cw",
+   "acc_on_file": 0.188,
+   "clean_acc_on_sample": 0.987,
+   "linf_max": 0.977414608001709,
+   "l2_mean": 0.4436943531036377,
+   "per_class_acc": {
+    "BENIGN": 0.595,
+    "Brute Force": 0.005,
+    "DoS/DDoS": 0.005,
+    "PortScan": 0.15,
+    "Other": 0.185
+   },
+   "onnx_torch_agreement": 1.0
+  }
+ }
+}

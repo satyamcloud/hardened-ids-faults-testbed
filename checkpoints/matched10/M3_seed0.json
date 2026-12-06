@@ -1,0 +1,50 @@
+{
+ "model": "M3",
+ "arch": "transformer",
+ "pgd_at": false,
+ "eps_train": null,
+ "params": 339301,
+ "train_seconds": 1241.6,
+ "seed": 0,
+ "eval_rows": 50000,
+ "clean": {
+  "acc": 0.98492,
+  "macro_f1": 0.8367491002872869,
+  "weighted_f1": 0.9884066347397669,
+  "per_class_f1": {
+   "BENIGN": 0.990926954707552,
+   "Brute Force": 0.9463722397476341,
+   "DoS/DDoS": 0.9810419235511714,
+   "PortScan": 0.9961154273029966,
+   "Other": 0.2692889561270802
+  }
+ },
+ "robust": {
+  "0.05": {
+   "fgsm": 0.6915,
+   "pgd_ce": 0.17488,
+   "pgd_margin": 0.35182,
+   "worst": 0.15544,
+   "worst_recall": {
+    "BENIGN": 0.17105073334936283,
+    "Brute Force": 0.006666666666666667,
+    "DoS/DDoS": 0.10310734463276836,
+    "PortScan": 0.0,
+    "Other": 0.0
+   }
+  },
+  "0.1": {
+   "fgsm": 0.54694,
+   "pgd_ce": 0.0075,
+   "pgd_margin": 0.0346,
+   "worst": 0.00316,
+   "worst_recall": {
+    "BENIGN": 0.0037028131762442897,
+    "Brute Force": 0.0,
+    "DoS/DDoS": 0.0006277463904582549,
+    "PortScan": 0.0,
+    "Other": 0.0
+   }
+  }
+ }
+}

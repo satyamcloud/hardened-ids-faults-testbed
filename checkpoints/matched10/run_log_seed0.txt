@@ -1,0 +1,62 @@
+device: cuda
+D = 78 | train/val/test: (1764070, 78) (378015, 78) (378016, 78)
+post-SMOTE train class counts: [146612   5000  22516   6348   5000]
+class weights: [0.2530161142349243, 7.419040203094482, 1.6475039720535278, 5.84360408782959, 7.419040203094482]
+
+=== M1: dnn standard | params (incl. BN buffers) = 62725
+[M1] epoch 1 val_loss=0.1475 best=0.1475 (train 0.6s + val 0.0s)
+[M1] epoch 2 val_loss=0.0783 best=0.0783 (train 0.2s + val 0.0s)
+[M1] epoch 5 val_loss=0.0370 best=0.0370 (train 0.2s + val 0.0s)
+[M1] epoch 10 val_loss=0.0225 best=0.0195 (train 0.2s + val 0.0s)
+[M1] epoch 15 val_loss=0.0142 best=0.0142 (train 0.2s + val 0.0s)
+[M1] epoch 20 val_loss=0.0168 best=0.0142 (train 0.2s + val 0.0s)
+clean: {'acc': 0.9878, 'macro_f1': 0.8366, 'weighted_f1': 0.9914} {'BENIGN': 0.9926883594809219, 'Brute Force': 0.9404388714733543, 'DoS/DDoS': 0.9931217758324214, 'PortScan': 0.9969452929741739, 'Other': 0.25958702064896755}
+  eps=0.05: worst=0.1158 fgsm=0.3054 pgd_ce=0.1187 pgd_margin=0.1246
+  eps=0.1: worst=0.0013 fgsm=0.0300 pgd_ce=0.0013 pgd_margin=0.0013
+
+=== M2: dnn PGD-AT | params (incl. BN buffers) = 62725
+[M2] epoch 1 val_loss=0.5596 best=0.5596 (train 1.9s + val 0.1s)
+[M2] epoch 2 val_loss=0.4229 best=0.4229 (train 1.9s + val 0.1s)
+[M2] epoch 5 val_loss=0.3218 best=0.3218 (train 1.9s + val 0.1s)
+[M2] epoch 10 val_loss=0.2744 best=0.2744 (train 1.9s + val 0.1s)
+[M2] epoch 15 val_loss=0.2537 best=0.2527 (train 1.9s + val 0.1s)
+[M2] epoch 20 val_loss=0.2271 best=0.2271 (train 1.9s + val 0.1s)
+[M2] epoch 25 val_loss=0.2041 best=0.2041 (train 2.0s + val 0.1s)
+[M2] epoch 30 val_loss=0.2006 best=0.2006 (train 2.0s + val 0.1s)
+[M2] epoch 35 val_loss=0.1956 best=0.1893 (train 1.9s + val 0.1s)
+[M2] epoch 40 val_loss=0.1816 best=0.1807 (train 2.0s + val 0.1s)
+clean: {'acc': 0.9452, 'macro_f1': 0.7594, 'weighted_f1': 0.9626} {'BENIGN': 0.9660558204211362, 'Brute Force': 0.8680351906158358, 'DoS/DDoS': 0.9699340389630311, 'PortScan': 0.9095515581454269, 'Other': 0.0835680751173709}
+  eps=0.05: worst=0.8429 fgsm=0.8600 pgd_ce=0.8450 pgd_margin=0.8496
+  eps=0.1: worst=0.7980 fgsm=0.8336 pgd_ce=0.8025 pgd_margin=0.8004
+
+=== M3: transformer standard | params (incl. BN buffers) = 339301
+[M3] epoch 1 val_loss=0.1611 best=0.1611 (train 27.6s + val 2.2s)
+[M3] epoch 2 val_loss=0.1277 best=0.1277 (train 27.8s + val 2.2s)
+[M3] epoch 5 val_loss=0.0599 best=0.0599 (train 28.4s + val 2.3s)
+[M3] epoch 10 val_loss=0.0378 best=0.0378 (train 28.8s + val 2.5s)
+[M3] epoch 15 val_loss=0.0461 best=0.0373 (train 28.8s + val 2.4s)
+[M3] epoch 20 val_loss=0.0434 best=0.0338 (train 28.8s + val 2.4s)
+[M3] epoch 25 val_loss=0.0334 best=0.0334 (train 28.7s + val 2.4s)
+[M3] epoch 30 val_loss=0.0300 best=0.0300 (train 28.8s + val 2.4s)
+[M3] epoch 35 val_loss=0.0204 best=0.0203 (train 28.8s + val 2.4s)
+[M3] epoch 40 val_loss=0.0193 best=0.0158 (train 28.7s + val 2.4s)
+clean: {'acc': 0.9849, 'macro_f1': 0.8367, 'weighted_f1': 0.9884} {'BENIGN': 0.990926954707552, 'Brute Force': 0.9463722397476341, 'DoS/DDoS': 0.9810419235511714, 'PortScan': 0.9961154273029966, 'Other': 0.2692889561270802}
+  eps=0.05: worst=0.1554 fgsm=0.6915 pgd_ce=0.1749 pgd_margin=0.3518
+  eps=0.1: worst=0.0032 fgsm=0.5469 pgd_ce=0.0075 pgd_margin=0.0346
+
+=== M4: transformer PGD-AT | params (incl. BN buffers) = 339301
+[M4] epoch 1 val_loss=0.6943 best=0.6943 (train 360.5s + val 11.1s)
+[M4] epoch 2 val_loss=0.4299 best=0.4299 (train 361.2s + val 11.0s)
+[M4] epoch 5 val_loss=0.2969 best=0.2969 (train 361.1s + val 11.1s)
+[M4] epoch 10 val_loss=0.2091 best=0.2091 (train 361.3s + val 11.0s)
+[M4] epoch 15 val_loss=0.1724 best=0.1724 (train 360.4s + val 11.1s)
+[M4] epoch 20 val_loss=0.1669 best=0.1589 (train 358.6s + val 11.0s)
+[M4] epoch 25 val_loss=0.1509 best=0.1476 (train 358.1s + val 10.9s)
+[M4] epoch 30 val_loss=0.1386 best=0.1380 (train 360.6s + val 11.0s)
+[M4] epoch 35 val_loss=0.1397 best=0.1347 (train 358.3s + val 11.0s)
+[M4] epoch 40 val_loss=0.1333 best=0.1301 (train 361.0s + val 11.1s)
+clean: {'acc': 0.9562, 'macro_f1': 0.7877, 'weighted_f1': 0.9715} {'BENIGN': 0.9730856008581045, 'Brute Force': 0.9090909090909091, 'DoS/DDoS': 0.9687619924783176, 'PortScan': 0.9939091915836102, 'Other': 0.09375}
+  eps=0.05: worst=0.8648 fgsm=0.8890 pgd_ce=0.8677 pgd_margin=0.8683
+  eps=0.1: worst=0.8289 fgsm=0.8776 pgd_ce=0.8350 pgd_margin=0.8362
+
+DONE -> /content/drive/MyDrive/HIDS/matched10

@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ids-service
+  labels:
+    app: ids-service
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0          # single small kind node: never schedule a surge pod (Insufficient cpu)
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: ids-service
+  template:
+    metadata:
+      labels:
+        app: ids-service
+    spec:
+      containers:
+        - name: ids-service
+          image: hids-service:v1
+          imagePullPolicy: IfNotPresent   # use the image already loaded via `kind load`, don't try to pull from a registry
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MODEL_PATH
+              value: "/app/model/M1.onnx"   # the orchestrator switches this per model with `kubectl set env`
+            - name: ORT_THREADS
+              value: "1"
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ids-service
+spec:
+  selector:
+    app: ids-service
+  ports:
+    - port: 8000
+      targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ids-service-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ids-service
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traffic-replay
+  labels:
+    app: traffic-replay
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: traffic-replay
+  template:
+    metadata:
+      labels:
+        app: traffic-replay
+    spec:
+      containers:
+        - name: traffic-replay
+          image: hids-replay:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: IDS_SERVICE_URL
+              value: "http://ids-service:8000/predict"   # in-cluster DNS name, from the Service above
+            - name: TRAFFIC_FILE
+              value: "/app/traffic_sample.jsonl"
+            - name: REQUEST_INTERVAL_SEC
+              value: "0.5"
+            - name: DETECTION_LOG_PATH
+              value: "/logs/detection_log.jsonl"
+            - name: PYTHONUNBUFFERED
+              value: "1"   # without this, print() output sits in a buffer and kubectl logs shows nothing
+          volumeMounts:
+            - name: log-volume
+              mountPath: /logs
+      volumes:
+        - name: log-volume
+          hostPath:
+            path: /var/log/ids-experiment
+            type: DirectoryOrCreate   # tied to the kind node, survives pod deletion/rescheduling

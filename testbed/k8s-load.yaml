@@ -1,0 +1,49 @@
+# Open-loop load generator for the load arm. Starts at 0 replicas; the orchestrator / calibration script scales it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hids-load
+  labels:
+    app: hids-load
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate          # never two load pods at once
+  selector:
+    matchLabels:
+      app: hids-load
+  template:
+    metadata:
+      labels:
+        app: hids-load
+    spec:
+      containers:
+        - name: hids-load
+          image: hids-load:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: IDS_SERVICE_URL
+              value: "http://ids-service:8000/predict"
+            - name: TRAFFIC_FILE
+              value: "/app/traffic_sample.jsonl"
+            - name: TARGET_RPS
+              value: "50"
+            - name: DETECTION_LOG_PATH
+              value: "/logs/load_log.jsonl"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: log-volume
+              mountPath: /logs
+      volumes:
+        - name: log-volume
+          hostPath:
+            path: /var/log/ids-experiment
+            type: DirectoryOrCreate
