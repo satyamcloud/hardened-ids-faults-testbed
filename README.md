@@ -1,6 +1,6 @@
 # hardened-ids-faults-testbed
 
-Code, manifests, models and run-level results for the study *"Hardened but Not Dependable? Adversarially Trained DNN and Transformer Intrusion Detectors under Infrastructure Faults in a Kubernetes Serving Testbed"* (conference paper, under preparation).
+Code, manifests, models and run-level results for the study *"Adversarially Trained Intrusion Detectors under Infrastructure Faults: A Kubernetes Serving Testbed Study"* (conference paper, under preparation).
 
 Four intrusion detectors (M1 DNN standard, M2 DNN PGD-AT, M3 transformer standard, M4 transformer PGD-AT) are trained on CICIDS2017, exported to ONNX and served by ONNX Runtime + FastAPI in a single-node `kind` cluster. A replay client sends clean or adversarial flows while a Chaos Mesh pod-kill removes all serving replicas. Two arms were run:
 
